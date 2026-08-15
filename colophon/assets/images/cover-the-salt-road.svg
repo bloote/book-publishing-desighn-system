@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="The Salt Road by Mira Halloran">
+  <rect width="400" height="600" fill="#E9EDE2"/>
+  <rect width="9" height="600" fill="#5C6E4C"/>
+  <g><path d="M60 330 C 110 310, 150 350, 200 330 S 290 310, 340 330" fill="none" stroke="#B5542B" stroke-width="1.5" opacity="0.55"/><path d="M60 356 C 110 336, 150 376, 200 356 S 290 336, 340 356" fill="none" stroke="#B5542B" stroke-width="1.5" opacity="0.47000000000000003"/><path d="M60 382 C 110 362, 150 402, 200 382 S 290 362, 340 382" fill="none" stroke="#B5542B" stroke-width="1.5" opacity="0.39"/><path d="M60 408 C 110 388, 150 428, 200 408 S 290 388, 340 408" fill="none" stroke="#B5542B" stroke-width="1.5" opacity="0.31000000000000005"/><path d="M60 434 C 110 414, 150 454, 200 434 S 290 414, 340 434" fill="none" stroke="#B5542B" stroke-width="1.5" opacity="0.23000000000000004"/></g>
+  <text x="60" y="88" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#5C6E4C" opacity="0.85">COLOPHON</text>
+  <line x1="60" y1="108" x2="120" y2="108" stroke="#B5542B" stroke-width="2"/>
+  <text x="60" y="150" font-family="Georgia, 'Times New Roman', 'Source Serif 4', serif" font-size="36" font-weight="700" fill="#2C3A24"><tspan x="60" dy="0">The Salt Road</tspan></text>
+  <line x1="60" y1="504" x2="342" y2="504" stroke="#5C6E4C" stroke-width="1" opacity="0.45"/>
+  <text x="60" y="536" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#2C3A24" opacity="0.85">Mira Halloran</text>
+</svg>

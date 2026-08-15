@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Field Notes on Ruin by Prof. J. Adeyemi">
+  <rect width="400" height="600" fill="#F1F4F2"/>
+  <rect width="9" height="600" fill="#5A6764"/>
+  <g><line x1="60" y1="320" x2="60" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="107" y1="320" x2="107" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="154" y1="320" x2="154" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="201" y1="320" x2="201" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="248" y1="320" x2="248" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="295" y1="320" x2="295" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="342" y1="320" x2="342" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="60" y1="320" x2="342" y2="320" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="60" y1="370" x2="342" y2="370" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="60" y1="420" x2="342" y2="420" stroke="#B5542B" stroke-width="1" opacity="0.35"/><line x1="60" y1="470" x2="342" y2="470" stroke="#B5542B" stroke-width="1" opacity="0.35"/></g>
+  <text x="60" y="88" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#5A6764" opacity="0.85">COLOPHON</text>
+  <line x1="60" y1="108" x2="120" y2="108" stroke="#B5542B" stroke-width="2"/>
+  <text x="60" y="150" font-family="Georgia, 'Times New Roman', 'Source Serif 4', serif" font-size="36" font-weight="700" fill="#2E3A37"><tspan x="60" dy="0">Field Notes on</tspan><tspan x="60" dy="40">Ruin</tspan></text>
+  <line x1="60" y1="504" x2="342" y2="504" stroke="#5A6764" stroke-width="1" opacity="0.45"/>
+  <text x="60" y="536" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#2E3A37" opacity="0.85">Prof. J. Adeyemi</text>
+</svg>

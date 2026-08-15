@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "colophon/book-meta",
+	"title": "Book metadata",
+	"category": "colophon",
+	"icon": "book",
+	"description": "The publishing record for a title: author, genre, services, timeline, ISBN, trim and list price. Identifiers set in mono so digits align.",
+	"keywords": [
+		"book",
+		"isbn",
+		"metadata",
+		"catalogue"
+	],
+	"textdomain": "colophon",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide"
+		],
+		"spacing": {
+			"margin": true
+		},
+		"anchor": true
+	},
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "The record"
+		},
+		"layout": {
+			"type": "string",
+			"default": "list",
+			"enum": [
+				"list",
+				"table",
+				"caption"
+			]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

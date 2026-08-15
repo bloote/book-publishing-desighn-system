@@ -1,0 +1,81 @@
+/**
+ * Book metadata. Rows are hairline-separated; values in mono where they are
+ * identifiers or money, so digits align down the column.
+ */
+
+.colophon-book-meta {
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 28px;
+}
+
+.colophon-book-meta__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	margin: 0;
+}
+
+.colophon-book-meta .colophon-meta-row {
+	align-items: baseline;
+	border-bottom: 1px solid var(--wp--preset--color--wash);
+	padding: 12px 0;
+}
+
+.colophon-book-meta .colophon-meta-row:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.colophon-book-meta .colophon-meta-row:first-of-type {
+	padding-top: 0;
+}
+
+.colophon-book-meta dt {
+	color: var(--wp--preset--color--ink-500);
+	flex: none;
+	font-size: 14px;
+	margin: 0;
+}
+
+.colophon-book-meta dd {
+	color: var(--wp--preset--color--ink-900);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0;
+	text-align: right;
+}
+
+/* Caption mode sits under cover art in a grid: no card, no rules. */
+.colophon-book-meta--caption {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	gap: 3px;
+	padding: 0;
+}
+
+.colophon-book-meta__byline {
+	color: var(--wp--preset--color--ink-500);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.colophon-book-meta__work {
+	color: var(--wp--preset--color--ink-300);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.colophon-book-meta--table {
+	border-radius: 0;
+	padding: 0;
+}
+
+.colophon-book-meta--table .colophon-meta-row {
+	padding: 14px 20px;
+}

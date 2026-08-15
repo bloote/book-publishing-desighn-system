@@ -1,0 +1,269 @@
+/**
+ * Enquiry form. Labels above fields, always visible. Help text explains what we
+ * do with the answer. Errors name the fix, not the failure.
+ */
+
+.colophon-form__form {
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+}
+
+.colophon-field {
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+.colophon-field > label,
+.colophon-field > legend {
+	color: var(--wp--preset--color--ink-900);
+	font-size: 13px;
+	font-weight: 600;
+	padding: 0;
+}
+
+.colophon-field > legend {
+	margin-bottom: 5px;
+}
+
+.colophon-field-pair {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.colophon-field input[type="text"],
+.colophon-field input[type="email"],
+.colophon-field select,
+.colophon-field textarea {
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--wp--preset--color--ink-300);
+	border-radius: 2px;
+	color: var(--wp--preset--color--ink-900);
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1.6;
+	padding: 12px 14px;
+	width: 100%;
+}
+
+.colophon-field textarea {
+	resize: vertical;
+}
+
+.colophon-field input:focus,
+.colophon-field select:focus,
+.colophon-field textarea:focus {
+	border-color: var(--wp--preset--color--teal-700);
+	box-shadow: 0 0 0 3px var(--wp--preset--color--teal-100);
+	outline: none;
+}
+
+.colophon-field input[aria-invalid="true"],
+.colophon-field textarea[aria-invalid="true"] {
+	border-color: var(--wp--preset--color--blocked);
+}
+
+.colophon-field__help {
+	color: var(--wp--preset--color--ink-500);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.colophon-field__error {
+	align-items: flex-start;
+	color: var(--wp--preset--color--blocked);
+	display: flex;
+	font-size: 13px;
+	gap: 6px;
+	line-height: 1.5;
+}
+
+/* Choices */
+.colophon-choice {
+	align-items: center;
+	color: var(--wp--preset--color--ink-700);
+	cursor: pointer;
+	display: flex;
+	font-size: 15px;
+	gap: 10px;
+	line-height: 1.6;
+}
+
+.colophon-choice--start {
+	align-items: flex-start;
+	font-size: 14px;
+}
+
+.colophon-choice input {
+	accent-color: var(--wp--preset--color--teal-700);
+	flex: none;
+	height: 18px;
+	width: 18px;
+}
+
+.colophon-choice--start input {
+	margin-top: 2px;
+}
+
+.colophon-form__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.colophon-chip-check {
+	cursor: pointer;
+}
+
+.colophon-chip-check input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.colophon-chip-check span {
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 999px;
+	color: var(--wp--preset--color--ink-500);
+	display: inline-block;
+	font-size: 14px;
+	padding: 9px 16px;
+	transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.colophon-chip-check input:checked + span {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--teal-900);
+}
+
+.colophon-chip-check input:focus-visible + span {
+	outline: 2px solid var(--wp--preset--color--clay-500);
+	outline-offset: 2px;
+}
+
+/* Dropzone */
+.colophon-dropzone__copy {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.colophon-dropzone__title {
+	color: var(--wp--preset--color--ink-900);
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.colophon-dropzone__hint {
+	color: var(--wp--preset--color--ink-500);
+	font-size: 14px;
+}
+
+.colophon-dropzone__button {
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--teal-300);
+	border-radius: 2px;
+	color: var(--wp--preset--color--teal-700);
+	cursor: pointer;
+	font-size: 15px;
+	font-weight: 500;
+	padding: 12px 20px;
+	transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.colophon-dropzone__button:hover {
+	background: var(--wp--preset--color--teal-100);
+}
+
+/* The input stays reachable by keyboard, sized to its label. */
+.colophon-dropzone__input {
+	height: 1px;
+	margin: -1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}
+
+.colophon-dropzone__input:focus-visible + .colophon-dropzone__chosen,
+.colophon-dropzone__input:focus-visible ~ .colophon-dropzone__button {
+	outline: 2px solid var(--wp--preset--color--clay-500);
+	outline-offset: 2px;
+}
+
+.colophon-dropzone__chosen {
+	color: var(--wp--preset--color--ink-700);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 14px;
+	margin: 0;
+}
+
+/* Honeypot: off-screen, never announced, never tabbed to. */
+.colophon-form__trap {
+	height: 1px;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}
+
+.colophon-form__foot {
+	border-top: 1px solid var(--wp--preset--color--wash);
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding-top: 24px;
+}
+
+.colophon-form__submit {
+	align-self: flex-start;
+	background: var(--wp--preset--color--clay-500);
+	border: 1px solid var(--wp--preset--color--clay-500);
+	border-radius: 2px;
+	color: var(--wp--preset--color--white);
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 500;
+	padding: 15px 26px;
+	transition: background 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.colophon-form__submit:hover,
+.colophon-form__submit:focus {
+	background: var(--wp--preset--color--clay-700);
+	border-color: var(--wp--preset--color--clay-700);
+}
+
+.colophon-form__privacy {
+	color: var(--wp--preset--color--ink-500);
+	font-size: 13px;
+	line-height: 1.7;
+	margin: 0;
+}
+
+.colophon-form .colophon-notice {
+	margin-bottom: 26px;
+}
+
+.colophon-form .colophon-notice strong {
+	color: var(--wp--preset--color--ink-900);
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.colophon-form .colophon-notice p {
+	color: var(--wp--preset--color--ink-700);
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 4px 0 0;
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="An open book">
+  <path d="M120 42c-22-16-52-20-84-14v100c32-6 62-2 84 14 22-16 52-20 84-14V28c-32-6-62-2-84 14z" fill="#FFFFFF" stroke="#12453F" stroke-width="2"/>
+  <path d="M120 42v100" stroke="#12453F" stroke-width="2"/>
+  <rect x="52" y="66" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/><rect x="52" y="78" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/><rect x="52" y="90" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/><rect x="52" y="102" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/>
+  <rect x="140" y="66" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/><rect x="140" y="78" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/><rect x="140" y="90" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/><rect x="140" y="102" width="48" height="3" rx="1.5" fill="#6FA79C" opacity="0.42"/>
+  <circle cx="120" cy="24" r="4" fill="#B5542B"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Portrait of Priya Raman">
+  <rect width="400" height="400" fill="#F7E7DE"/>
+  <circle cx="200" cy="168" r="66" fill="#8C3D1C" opacity="0.16"/>
+  <path d="M84 400c0-64 52-116 116-116s116 52 116 116z" fill="#8C3D1C" opacity="0.16"/>
+  <circle cx="200" cy="168" r="66" fill="none" stroke="#8C3D1C" stroke-width="1.5" opacity="0.5"/>
+  <path d="M84 400c0-64 52-116 116-116s116 52 116 116" fill="none" stroke="#8C3D1C" stroke-width="1.5" opacity="0.5"/>
+  <line x1="40" y1="360" x2="360" y2="360" stroke="#12453F" stroke-width="2" opacity="0.5"/>
+  <text x="200" y="188" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="600" fill="#8C3D1C" text-anchor="middle">PR</text>
+</svg>

@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "colophon/quote-calculator",
+	"title": "Quote calculator",
+	"category": "colophon",
+	"icon": "calculator",
+	"description": "Length and services in, a real price range out — before anyone fills in a form.",
+	"keywords": ["price", "estimate", "quote", "calculator"],
+	"textdomain": "colophon",
+	"supports": {
+		"html": false,
+		"align": ["wide", "full"],
+		"spacing": { "margin": true, "padding": false },
+		"anchor": true
+	},
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "full",
+			"enum": ["full", "single"]
+		},
+		"service": {
+			"type": "string",
+			"default": "dev"
+		},
+		"minWords": {
+			"type": "number",
+			"default": 20000
+		},
+		"maxWords": {
+			"type": "number",
+			"default": 200000
+		},
+		"startWords": {
+			"type": "number",
+			"default": 90000
+		},
+		"showLineItems": {
+			"type": "boolean",
+			"default": true
+		},
+		"showRush": {
+			"type": "boolean",
+			"default": true
+		},
+		"ctaLabel": {
+			"type": "string",
+			"default": "Send my manuscript"
+		},
+		"ctaUrl": {
+			"type": "string",
+			"default": "/contact/"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

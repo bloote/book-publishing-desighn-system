@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "colophon/enquiry-form",
+	"title": "Manuscript enquiry form",
+	"category": "colophon",
+	"icon": "email-alt",
+	"description": "The sample-edit enquiry: name, email, title, length, genre, services, route, note and an optional first-thirty-pages upload.",
+	"keywords": ["contact", "enquiry", "form", "manuscript", "quote"],
+	"textdomain": "colophon",
+	"supports": {
+		"html": false,
+		"align": ["wide"],
+		"spacing": { "margin": true },
+		"anchor": true
+	},
+	"attributes": {
+		"recipient": {
+			"type": "string",
+			"default": ""
+		},
+		"showUpload": {
+			"type": "boolean",
+			"default": true
+		},
+		"showNewsletter": {
+			"type": "boolean",
+			"default": true
+		},
+		"submitLabel": {
+			"type": "string",
+			"default": "Send my pages"
+		},
+		"successHeading": {
+			"type": "string",
+			"default": "Pages received"
+		},
+		"successMessage": {
+			"type": "string",
+			"default": "An editor will read them this week. You will hear from us within five working days."
+		}
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Housekeeping for Ghosts by T. Ó Broin">
+  <rect width="400" height="600" fill="#F7E7DE"/>
+  <rect width="9" height="600" fill="#B5542B"/>
+  <g><circle cx="200" cy="400" r="40" fill="none" stroke="#12453F" stroke-width="1.5" opacity="0.5"/><circle cx="200" cy="400" r="74" fill="none" stroke="#12453F" stroke-width="1.5" opacity="0.41000000000000003"/><circle cx="200" cy="400" r="108" fill="none" stroke="#12453F" stroke-width="1.5" opacity="0.32"/><circle cx="200" cy="400" r="142" fill="none" stroke="#12453F" stroke-width="1.5" opacity="0.22999999999999998"/><circle cx="200" cy="400" r="176" fill="none" stroke="#12453F" stroke-width="1.5" opacity="0.14"/></g>
+  <text x="60" y="88" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#B5542B" opacity="0.85">COLOPHON</text>
+  <line x1="60" y1="108" x2="120" y2="108" stroke="#12453F" stroke-width="2"/>
+  <text x="60" y="150" font-family="Georgia, 'Times New Roman', 'Source Serif 4', serif" font-size="44" font-weight="700" fill="#4A2410"><tspan x="60" dy="0">Housekeeping</tspan><tspan x="60" dy="49">for Ghosts</tspan></text>
+  <line x1="60" y1="504" x2="342" y2="504" stroke="#B5542B" stroke-width="1" opacity="0.45"/>
+  <text x="60" y="536" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#4A2410" opacity="0.85">T. Ó Broin</text>
+</svg>

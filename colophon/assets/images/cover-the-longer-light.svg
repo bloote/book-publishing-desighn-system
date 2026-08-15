@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="The Longer Light by R. Ibarra">
+  <rect width="400" height="600" fill="#E9EDE2"/>
+  <rect width="9" height="600" fill="#5C6E4C"/>
+  <g><line x1="200" y1="400" x2="70.00000000350803" y2="399.9990449666731" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="79.8960719374951" y2="350.2501611665259" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="108.0769625878018" y2="308.0752743114476" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="150.25236700672383" y2="279.89515825094185" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="200.00143254999026" y2="270.00000000789305" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="249.7502799995" y2="279.89625467966727" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="291.9250633401024" y2="308.0773002467934" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="320.10502448150726" y2="350.25280817677714" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><line x1="200" y1="400" x2="329.99999998596786" y2="400.0019100666537" stroke="#B5542B" stroke-width="1.2" opacity="0.4"/><circle cx="200" cy="400" r="46" fill="none" stroke="#B5542B" stroke-width="2" opacity="0.6"/></g>
+  <text x="60" y="88" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="12" letter-spacing="2.6" fill="#5C6E4C" opacity="0.85">COLOPHON</text>
+  <line x1="60" y1="108" x2="120" y2="108" stroke="#B5542B" stroke-width="2"/>
+  <text x="60" y="150" font-family="Georgia, 'Times New Roman', 'Source Serif 4', serif" font-size="44" font-weight="700" fill="#2C3A24"><tspan x="60" dy="0">The Longer</tspan><tspan x="60" dy="49">Light</tspan></text>
+  <line x1="60" y1="504" x2="342" y2="504" stroke="#5C6E4C" stroke-width="1" opacity="0.45"/>
+  <text x="60" y="536" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#2C3A24" opacity="0.85">R. Ibarra</text>
+</svg>
