@@ -1,0 +1,10 @@
+# Fonts decompressed to TTF so the image generator can draw with the brand face.
+tools/.fontcache/
+
+# The built theme zip in dist/ is committed on purpose: it is the thing you
+# install. ./tools/build-zip.sh regenerates it from colophon/.
+
+# Python / editor noise
+__pycache__/
+*.pyc
+.DS_Store

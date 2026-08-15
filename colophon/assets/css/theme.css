@@ -1,0 +1,3381 @@
+/**
+ * Colophon — component layer.
+ *
+ * Tokens live in theme.json and arrive here as --wp--preset--* custom properties.
+ * Nothing below re-declares a colour, size or spacing value that theme.json already
+ * owns; this file only expresses the components the design system defines.
+ *
+ * Loaded on the front end and into the block editor canvas, so the two match.
+ *
+ * 1.  Primitives and resets
+ * 2.  Rhythm, rules and section furniture
+ * 3.  Overlines, prose and measure
+ * 4.  Cards
+ * 5.  Meta rows, specs and numbered lists
+ * 6.  Books, covers and portraits
+ * 7.  Timeline
+ * 8.  Sample-edit diff
+ * 9.  Badges, notes and progress
+ * 10. Stats, pills and pagination
+ * 11. Testimonials and people
+ * 12. Tables
+ * 13. Forms, dropzone and file rows
+ * 14. Header and footer
+ * 15. Interactive blocks — calculator, estimator, contact form
+ * 16. Accordion (core/details)
+ * 17. Design-system reference page
+ * 18. Editor-only corrections
+ * 19. Motion preferences
+ */
+
+/* -------------------------------------------------------------------------
+ * 1. Primitives and resets
+ * ---------------------------------------------------------------------- */
+
+:root {
+	--cph-rule: 1px solid var(--wp--preset--color--rule);
+	--cph-rule-soft: 1px solid var(--wp--preset--color--wash);
+	--cph-rule-dark: 1px solid var(--wp--preset--color--teal-500);
+}
+
+/* The design system states `* { box-sizing: border-box }`. Without it a padded,
+   full-width input is wider than its column and pushes the page sideways on a
+   phone. Core blocks already assume border-box; this covers everything else. */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-wrap: pretty;
+}
+
+::selection {
+	background: var(--wp--preset--color--teal-100);
+}
+
+/* One visible focus treatment everywhere: clay ring, 2px offset. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 2px solid var(--wp--preset--color--clay-500);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+.cph-skip-link:focus {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	z-index: 100000;
+	display: block;
+	padding: 12px 20px;
+	background: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+	font-size: 15px;
+	font-weight: 500;
+	border-radius: 2px;
+	box-shadow: var(--wp--preset--shadow--dialog);
+}
+
+.cph-mono,
+.has-mono-font-family {
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Small caps-ish numerals wherever figures are compared down a column. */
+.cph-tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.cph-visually-hidden {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Rhythm, rules and section furniture
+ * ---------------------------------------------------------------------- */
+
+/* Sections separate with a hairline, never a shadow. */
+.cph-section {
+	border-bottom: var(--cph-rule);
+}
+
+.cph-section--last,
+.cph-section:last-child {
+	border-bottom: 0;
+}
+
+.cph-section--dark {
+	border-bottom: 0;
+}
+
+.cph-rule-top {
+	border-top: var(--cph-rule);
+}
+
+/* A grid whose gutters are the rule itself — used for principle grids, type
+   specimens and the icon set.
+   Each cell casts a 1px hairline instead of the container showing through a
+   gap, so a short final row leaves white space rather than a block of grey. */
+.cph-hairline-grid {
+	background: var(--wp--preset--color--white);
+	border: var(--cph-rule);
+	gap: 1px !important;
+}
+
+.cph-hairline-grid > * {
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--rule);
+	margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Overlines, prose and measure
+ * ---------------------------------------------------------------------- */
+
+.cph-overline {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--overline);
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--clay-500);
+	margin: 0;
+}
+
+.cph-overline--muted {
+	color: var(--wp--preset--color--ink-500);
+	letter-spacing: 0.14em;
+}
+
+.cph-overline--teal {
+	color: var(--wp--preset--color--teal-700);
+	letter-spacing: 0.14em;
+}
+
+.cph-overline--light {
+	color: var(--wp--preset--color--teal-300);
+	letter-spacing: 0.12em;
+	font-size: 12px;
+}
+
+/* Serif prose: the reading voice. Capped at the design's 68-character measure. */
+.cph-prose {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: var(--wp--preset--font-size--prose);
+	line-height: 1.75;
+	color: var(--wp--preset--color--ink-700);
+	max-width: var(--wp--custom--measure--prose);
+}
+
+.cph-lead {
+	font-size: var(--wp--preset--font-size--lead);
+	line-height: 1.65;
+	color: var(--wp--preset--color--ink-700);
+	max-width: 52ch;
+}
+
+.cph-measure {
+	max-width: var(--wp--custom--measure--body);
+}
+
+.cph-measure-narrow {
+	max-width: var(--wp--custom--measure--narrow);
+}
+
+.cph-muted {
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Pull quote: one clay rule, no quotation marks in the type. */
+.cph-pullquote {
+	border-left: 3px solid var(--wp--preset--color--clay-500);
+	padding: 4px 0 4px 24px;
+	max-width: 640px;
+	margin: 0;
+}
+
+.cph-pullquote p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 21px;
+	line-height: 1.5;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-pullquote--large p {
+	font-size: 24px;
+	line-height: 1.45;
+}
+
+.cph-breadcrumb {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+	margin: 0;
+}
+
+.cph-breadcrumb a {
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-breadcrumb [aria-current] {
+	color: var(--wp--preset--color--ink-900);
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Cards
+ * ---------------------------------------------------------------------- */
+
+.cph-card {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 28px;
+	background: var(--wp--preset--color--white);
+	border: var(--cph-rule);
+	border-radius: var(--wp--custom--radius--card);
+	height: 100%;
+	transition: border-color var(--wp--custom--transition--instant), box-shadow var(--wp--custom--transition--instant);
+}
+
+/* Sheet cards sit flush — square corners, for anything that reads as a printed leaf. */
+.cph-card--sheet {
+	border-radius: 0;
+}
+
+.cph-card--tint {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-300);
+}
+
+.cph-card--tint .cph-card__foot {
+	border-top-color: var(--wp--preset--color--teal-300);
+}
+
+.cph-card--tint p {
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-card--dark {
+	background: var(--wp--preset--color--teal-900);
+	border-color: var(--wp--preset--color--teal-500);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-card--recommended {
+	border: 2px solid var(--wp--preset--color--teal-700);
+	box-shadow: var(--wp--preset--shadow--overlay);
+	padding: 0;
+	gap: 0;
+}
+
+/* Only interactive cards lift. A static card that moves is noise. */
+a.cph-card:hover,
+.cph-card--interactive:hover,
+.cph-card--interactive:focus-within {
+	border-color: var(--wp--preset--color--teal-300);
+	box-shadow: var(--wp--preset--shadow--raised);
+}
+
+a.cph-card {
+	color: inherit;
+	text-decoration: none;
+}
+
+a.cph-card:hover {
+	color: inherit;
+}
+
+.cph-card__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-card__title a {
+	color: inherit;
+}
+
+.cph-card__title a:hover {
+	color: var(--wp--preset--color--clay-500);
+}
+
+.cph-card__title--sans {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: 18px;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-card__body {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.65;
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Pushed to the bottom so cards in a row line their numbers up. */
+.cph-card__foot {
+	margin-top: auto;
+	padding-top: 16px;
+	border-top: var(--cph-rule-soft);
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+.cph-card__icon {
+	color: var(--wp--preset--color--teal-700);
+	flex: none;
+}
+
+.cph-card--tint .cph-card__icon {
+	color: var(--wp--preset--color--teal-900);
+}
+
+/* -------------------------------------------------------------------------
+ * 5. Meta rows, specs and numbered lists
+ * ---------------------------------------------------------------------- */
+
+/* Label left, figure right, in mono. Every service card ends in one of these. */
+.cph-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 16px;
+	font-size: var(--wp--preset--font-size--small);
+	margin: 0;
+}
+
+.cph-meta dt,
+.cph-meta__label {
+	color: var(--wp--preset--color--ink-500);
+	margin: 0;
+}
+
+.cph-meta dd,
+.cph-meta__value {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+	color: var(--wp--preset--color--ink-900);
+	text-align: right;
+}
+
+.cph-meta__value--plain {
+	font-family: var(--wp--preset--font-family--sans);
+}
+
+.cph-card--tint .cph-meta__label {
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-card--tint .cph-meta__value {
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-spec {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+}
+
+/* Checklist and its negative twin. The mark is drawn, not a bullet. */
+.cph-checklist {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cph-checklist li {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.55;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-checklist--large li {
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.65;
+	gap: 12px;
+}
+
+
+.cph-checklist li.is-excluded {
+	color: var(--wp--preset--color--ink-300);
+}
+
+.cph-checklist--large li.is-excluded {
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Numbered deliverable rows: mono index in the gutter, prose to its right. */
+.cph-numbered {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: cph-numbered;
+}
+
+.cph-numbered > li {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	padding: 22px;
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	counter-increment: cph-numbered;
+}
+
+.cph-numbered > li::before {
+	content: "0" counter(cph-numbered);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--teal-300);
+	flex: none;
+	width: 26px;
+}
+
+.cph-numbered--bare > li {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.cph-numbered__title {
+	display: block;
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+	margin-bottom: 4px;
+}
+
+.cph-numbered__body {
+	display: block;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* -------------------------------------------------------------------------
+ * 6. Books, covers and portraits
+ * ---------------------------------------------------------------------- */
+
+.cph-book {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+}
+
+.cph-book__cover,
+.cph-book .wp-block-image {
+	margin: 0;
+	line-height: 0;
+}
+
+/* The book shadow is the one place the system allows a real cast shadow: a book
+   on a shelf genuinely sits above the page. */
+.cph-book img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	box-shadow: var(--wp--preset--shadow--book);
+	transition: transform var(--wp--custom--transition--standard);
+}
+
+.cph-book a:hover img,
+.cph-book--lift:hover img {
+	transform: translateY(-4px);
+}
+
+.cph-book__caption {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.cph-book__title {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-book__meta {
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+}
+
+.cph-book__services {
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-300);
+}
+
+/* Hero stack: three covers, the middle one raised off the baseline. */
+.cph-shelf {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px;
+	align-items: end;
+}
+
+.cph-shelf img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	box-shadow: var(--wp--preset--shadow--book);
+}
+
+.cph-shelf > *:nth-child(2) {
+	transform: translateY(-24px);
+}
+
+.cph-shelf > *:nth-child(2) img {
+	box-shadow: var(--wp--preset--shadow--book-lifted);
+}
+
+@media (max-width: 600px) {
+	.cph-shelf > *:nth-child(2) {
+		transform: none;
+	}
+}
+
+.cph-portrait img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--card);
+}
+
+/* -------------------------------------------------------------------------
+ * 7. Timeline
+ * ---------------------------------------------------------------------- */
+
+.cph-timeline {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 32px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cph-timeline__item {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cph-timeline__track {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.cph-timeline__track::before {
+	content: "";
+	width: 13px;
+	height: 13px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--teal-700);
+	flex: none;
+}
+
+.cph-timeline__track::after {
+	content: "";
+	height: 1px;
+	background: var(--wp--preset--color--rule);
+	flex: 1;
+}
+
+.cph-timeline__item--soft .cph-timeline__track::before {
+	background: var(--wp--preset--color--teal-300);
+}
+
+/* The last stage is open: a ring, and no line running off the end. */
+.cph-timeline__item--open .cph-timeline__track::before {
+	background: var(--wp--preset--color--paper);
+	border: 2px solid var(--wp--preset--color--teal-300);
+}
+
+.cph-timeline__item--open .cph-timeline__track::after {
+	display: none;
+}
+
+.cph-timeline__when {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	color: var(--wp--preset--color--clay-500);
+	display: block;
+	margin-bottom: 6px;
+}
+
+.cph-timeline__title {
+	margin: 0 0 6px;
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: 0;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-timeline__body {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* History rows: year in the gutter, one line of prose. */
+.cph-history {
+	display: flex;
+	flex-direction: column;
+}
+
+.cph-history__row {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 24px;
+	padding: 22px 0;
+	border-top: var(--cph-rule);
+}
+
+.cph-history__row:last-child {
+	border-bottom: var(--cph-rule);
+}
+
+.cph-history__year {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--clay-500);
+}
+
+.cph-history__row p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.65;
+	color: var(--wp--preset--color--ink-700);
+}
+
+@media (max-width: 600px) {
+	.cph-history__row {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * 8. Sample-edit diff
+ * ---------------------------------------------------------------------- */
+
+.cph-diff {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.cph-diff__text {
+	padding: 32px 36px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	border-bottom: var(--cph-rule);
+}
+
+.cph-diff__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.cph-diff__ref {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Manuscript, not interface: the extract is set in serif at reading leading. */
+.cph-diff__manuscript {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: var(--wp--preset--font-size--prose);
+	line-height: 1.85;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-diff__del {
+	text-decoration: line-through;
+	text-decoration-color: var(--wp--preset--color--clay-500);
+	color: var(--wp--preset--color--ink-300);
+}
+
+.cph-diff__ins {
+	border-bottom: 2px solid var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-diff__query {
+	padding: 32px 28px;
+	background: var(--wp--preset--color--paper);
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.cph-diff__query p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.65;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-diff__net {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border-top: var(--cph-rule);
+	padding-top: 18px;
+}
+
+.cph-diff__net span:last-child {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-900);
+}
+
+@media (max-width: 782px) {
+	.cph-diff__text {
+		padding: 24px;
+	}
+
+	.cph-diff__query {
+		padding: 24px;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * 9. Badges, notes and progress
+ * ---------------------------------------------------------------------- */
+
+.cph-badge {
+	display: inline-flex;
+	align-items: center;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+	border-radius: 999px;
+	padding: 5px 12px;
+	border: 1px solid transparent;
+	white-space: nowrap;
+}
+
+.cph-badge--delivered {
+	color: var(--wp--preset--color--delivered);
+	background: var(--wp--preset--color--delivered-tint);
+	border-color: var(--wp--preset--color--delivered);
+}
+
+.cph-badge--progress {
+	color: var(--wp--preset--color--teal-500);
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-500);
+}
+
+.cph-badge--awaiting {
+	color: var(--wp--preset--color--awaiting);
+	background: var(--wp--preset--color--awaiting-tint);
+	border-color: var(--wp--preset--color--awaiting);
+}
+
+.cph-badge--blocked {
+	color: var(--wp--preset--color--blocked);
+	background: var(--wp--preset--color--blocked-tint);
+	border-color: var(--wp--preset--color--blocked);
+}
+
+.cph-badge--queued {
+	color: var(--wp--preset--color--sage-700);
+	background: var(--wp--preset--color--sage-100);
+	border-color: var(--wp--preset--color--sage-700);
+}
+
+.cph-badge--accent {
+	color: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--clay-500);
+	border-color: var(--wp--preset--color--clay-500);
+}
+
+/* Table badges drop the border — the row already contains them. */
+.cph-badge--bare {
+	border-color: transparent;
+	padding: 4px 10px;
+}
+
+.cph-note {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 18px 20px;
+	border: 1px solid var(--wp--preset--color--rule);
+	background: var(--wp--preset--color--white);
+}
+
+.cph-note svg {
+	flex: none;
+	margin-top: 1px;
+}
+
+.cph-note__title {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.cph-note__body {
+	display: block;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-note--success {
+	border-color: var(--wp--preset--color--delivered);
+	background: var(--wp--preset--color--delivered-tint);
+}
+
+.cph-note--success .cph-note__title {
+	color: #1E4B36;
+}
+
+.cph-note--warning {
+	border-color: var(--wp--preset--color--awaiting);
+	background: var(--wp--preset--color--awaiting-tint);
+}
+
+.cph-note--warning .cph-note__title {
+	color: #7A5411;
+}
+
+.cph-note--error {
+	border-color: var(--wp--preset--color--blocked);
+	background: var(--wp--preset--color--blocked-tint);
+}
+
+.cph-note--error .cph-note__title {
+	color: var(--wp--preset--color--blocked);
+}
+
+/* Capacity block: the honest scarcity signal, tinted rather than shouted. */
+.cph-capacity {
+	background: var(--wp--preset--color--teal-100);
+	border: 1px solid var(--wp--preset--color--teal-300);
+	padding: 14px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cph-capacity--roomy {
+	padding: 26px;
+	gap: 10px;
+}
+
+.cph-capacity__lead {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 22px;
+	line-height: 1.35;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-capacity p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-progress {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	max-width: 460px;
+}
+
+.cph-progress__track {
+	height: 6px;
+	background: var(--wp--preset--color--sage-100);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.cph-progress__fill {
+	height: 100%;
+	background: var(--wp--preset--color--teal-700);
+}
+
+/* -------------------------------------------------------------------------
+ * 10. Stats, pills and pagination
+ * ---------------------------------------------------------------------- */
+
+.cph-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cph-stat__figure {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 30px;
+	font-weight: 600;
+	line-height: 1.1;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-stat__label {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	color: var(--wp--preset--color--ink-500);
+}
+
+.cph-stat--boxed {
+	border: var(--cph-rule);
+	padding: 24px;
+	gap: 8px;
+}
+
+.cph-stat--boxed .cph-stat__figure {
+	font-size: 32px;
+}
+
+.cph-stat--boxed .cph-stat__label {
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+.cph-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cph-pill {
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.4;
+	color: var(--wp--preset--color--teal-700);
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--rule);
+	border-radius: 999px;
+	padding: 9px 16px;
+	cursor: pointer;
+	transition: background var(--wp--custom--transition--instant), border-color var(--wp--custom--transition--instant);
+}
+
+.cph-pill:hover {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-300);
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-pill--outline {
+	border-color: var(--wp--preset--color--teal-300);
+}
+
+.cph-pill.is-selected,
+.cph-pill[aria-pressed="true"] {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-pill--solid {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-pill--solid:hover {
+	background: var(--wp--preset--color--teal-900);
+	border-color: var(--wp--preset--color--teal-900);
+	color: var(--wp--preset--color--white);
+}
+
+/* Arrow link — the recurring "onward" affordance in clay. */
+.cph-arrow-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--wp--preset--color--clay-500);
+}
+
+
+.cph-arrow-link:hover {
+	color: var(--wp--preset--color--clay-700);
+}
+
+
+.cph-arrow-link--small {
+	font-size: var(--wp--preset--font-size--small);
+	gap: 6px;
+}
+
+.cph-pagination {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.cph-pagination a,
+.cph-pagination span {
+	min-width: 34px;
+	height: 34px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: var(--cph-rule);
+	border-radius: 2px;
+	font-size: var(--wp--preset--font-size--small);
+	padding: 0 8px;
+	transition: border-color var(--wp--custom--transition--instant);
+}
+
+.cph-pagination a:hover {
+	border-color: var(--wp--preset--color--teal-300);
+}
+
+.cph-pagination .is-current,
+.cph-pagination [aria-current="page"] {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-pagination .cph-pagination__gap {
+	border: 0;
+	color: var(--wp--preset--color--ink-300);
+	min-width: 0;
+}
+
+/* Core query pagination, dressed the same way. */
+.wp-block-query-pagination {
+	gap: 6px;
+}
+
+.wp-block-query-pagination .page-numbers,
+.wp-block-query-pagination-previous,
+.wp-block-query-pagination-next {
+	min-width: 34px;
+	height: 34px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: var(--cph-rule);
+	border-radius: 2px;
+	font-size: var(--wp--preset--font-size--small);
+	padding: 0 12px;
+}
+
+.wp-block-query-pagination .page-numbers.current {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+}
+
+.wp-block-query-pagination .page-numbers.dots {
+	border: 0;
+	color: var(--wp--preset--color--ink-300);
+}
+
+/* -------------------------------------------------------------------------
+ * 11. Testimonials and people
+ * ---------------------------------------------------------------------- */
+
+.cph-testimonial {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 32px;
+	background: var(--wp--preset--color--white);
+	border: var(--cph-rule);
+	border-radius: var(--wp--custom--radius--card);
+	height: 100%;
+	margin: 0;
+}
+
+.cph-testimonial p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 21px;
+	line-height: 1.5;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-testimonial__by {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	border-top: var(--cph-rule-soft);
+	padding-top: 18px;
+	margin-top: auto;
+	font-style: normal;
+}
+
+.cph-avatar {
+	width: 44px;
+	height: 44px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 15px;
+	font-weight: 600;
+	flex: none;
+	background: var(--wp--preset--color--sage-100);
+	color: var(--wp--preset--color--sage-700);
+}
+
+.cph-testimonial__name {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-testimonial__book {
+	display: block;
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Dark testimonial: the same card, inverted. */
+.cph-testimonial--dark {
+	background: var(--wp--preset--color--teal-900);
+	border-color: var(--wp--preset--color--teal-900);
+}
+
+.cph-testimonial--dark p,
+.cph-testimonial--dark .cph-testimonial__name {
+	color: var(--wp--preset--color--white);
+}
+
+.cph-testimonial--dark .cph-testimonial__by {
+	border-top-color: var(--wp--preset--color--teal-500);
+}
+
+.cph-testimonial--dark .cph-avatar {
+	background: var(--wp--preset--color--teal-500);
+	color: var(--wp--preset--color--teal-100);
+}
+
+.cph-testimonial--dark .cph-testimonial__book {
+	color: var(--wp--preset--color--teal-300);
+}
+
+.cph-person {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 24px;
+	background: var(--wp--preset--color--white);
+	border: var(--cph-rule);
+	height: 100%;
+	margin: 0;
+}
+
+.cph-person__name {
+	display: block;
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-person__role {
+	display: block;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--clay-500);
+	margin-top: 5px;
+}
+
+.cph-person__bio {
+	margin: 9px 0 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Inline variant used beside a service, portrait to the left. */
+.cph-person--inline {
+	flex-direction: row;
+	gap: 18px;
+	align-items: flex-start;
+}
+
+.cph-person--inline .cph-portrait {
+	width: 64px;
+	flex: none;
+}
+
+.cph-person--inline .cph-portrait img {
+	border-radius: var(--wp--custom--radius--card);
+}
+
+/* -------------------------------------------------------------------------
+ * 12. Tables
+ * ---------------------------------------------------------------------- */
+
+.cph-table-wrap {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	overflow-x: auto;
+}
+
+.cph-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--wp--preset--font-size--small);
+	min-width: 620px;
+}
+
+.cph-table thead tr {
+	background: var(--wp--preset--color--wash);
+}
+
+.cph-table th {
+	text-align: left;
+	padding: 14px 20px;
+	font-size: var(--wp--preset--font-size--overline);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--ink-500);
+	border-bottom: var(--cph-rule);
+}
+
+.cph-table td {
+	padding: 15px 20px;
+	color: var(--wp--preset--color--ink-700);
+	border-bottom: var(--cph-rule-soft);
+	vertical-align: top;
+}
+
+.cph-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.cph-table td:first-child {
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-table .is-numeric,
+.cph-table th.is-numeric {
+	text-align: right;
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.cph-table th.is-numeric {
+	font-family: var(--wp--preset--font-family--sans);
+}
+
+.cph-table .is-mono {
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.cph-table .is-quiet {
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Core table block picks up the same band-free treatment. */
+.wp-block-table table {
+	border-collapse: collapse;
+}
+
+.wp-block-table th {
+	background: var(--wp--preset--color--wash);
+	font-size: var(--wp--preset--font-size--overline);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--ink-500);
+	text-align: left;
+	padding: 14px 20px;
+	border: 0;
+	border-bottom: var(--cph-rule);
+}
+
+.wp-block-table td {
+	padding: 15px 20px;
+	border: 0;
+	border-bottom: var(--cph-rule-soft);
+}
+
+/* -------------------------------------------------------------------------
+ * 13. Forms, dropzone and file rows
+ * ---------------------------------------------------------------------- */
+
+.cph-field {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.cph-label,
+.cph-field > label,
+.cph-fieldset > legend {
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+	padding: 0;
+}
+
+.cph-help {
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+	line-height: 1.5;
+}
+
+.cph-error {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--blocked);
+}
+
+.cph-input,
+.cph-select,
+.cph-textarea,
+.cph-field input[type="text"],
+.cph-field input[type="email"],
+.cph-field input[type="url"],
+.cph-field input[type="search"],
+.cph-field input[type="tel"],
+.cph-field input[type="number"],
+.cph-field select,
+.cph-field textarea {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--wp--preset--color--ink-900);
+	background: var(--wp--preset--color--white);
+	border: 1px solid var(--wp--preset--color--ink-300);
+	border-radius: var(--wp--custom--radius--control);
+	padding: 12px 14px;
+	width: 100%;
+	outline: none;
+	transition: border-color var(--wp--custom--transition--instant), box-shadow var(--wp--custom--transition--instant);
+}
+
+/* Focus is a teal ring, not the browser default — but focus-visible still wins
+   for keyboard users via the global rule above. */
+.cph-input:focus,
+.cph-select:focus,
+.cph-textarea:focus,
+.cph-field input:focus,
+.cph-field select:focus,
+.cph-field textarea:focus {
+	border-color: var(--wp--preset--color--teal-700);
+	box-shadow: 0 0 0 3px var(--wp--preset--color--teal-100);
+}
+
+.cph-input--mono,
+.cph-field input.cph-input--mono {
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.cph-input[aria-invalid="true"],
+.cph-field input[aria-invalid="true"],
+.cph-field textarea[aria-invalid="true"] {
+	border-color: var(--wp--preset--color--blocked);
+}
+
+.cph-textarea {
+	resize: vertical;
+	min-height: 110px;
+}
+
+.cph-fieldset {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.cph-choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-700);
+	cursor: pointer;
+}
+
+.cph-choice input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--wp--preset--color--teal-700);
+	margin: 2px 0 0;
+	flex: none;
+}
+
+.cph-choice--center {
+	align-items: center;
+}
+
+.cph-choice--center input {
+	margin: 0;
+}
+
+.cph-range {
+	width: 100%;
+	accent-color: var(--wp--preset--color--teal-700);
+}
+
+.cph-range-scale {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-300);
+}
+
+/* Dropzone: the highest-anxiety moment on the site, so it states the rules. */
+.cph-dropzone {
+	border: 1px dashed var(--wp--preset--color--teal-300);
+	border-radius: var(--wp--custom--radius--card);
+	background: var(--wp--preset--color--white);
+	padding: 40px 32px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	text-align: center;
+	transition: background var(--wp--custom--transition--instant), border-color var(--wp--custom--transition--instant);
+}
+
+.cph-dropzone.is-dragover {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-700);
+}
+
+.cph-dropzone__title {
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-dropzone__hint {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-500);
+}
+
+.cph-dropzone input[type="file"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cph-file {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	border-radius: var(--wp--custom--radius--card);
+	padding: 18px 20px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.cph-file svg {
+	flex: none;
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-file__name {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-900);
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.cph-file__meta {
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+	display: block;
+}
+
+.cph-file__remove {
+	margin-left: auto;
+	flex: none;
+	background: none;
+	border: 0;
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--blocked);
+	cursor: pointer;
+	padding: 4px;
+}
+
+/* Buttons that are not core/button blocks — toggles, submits inside our blocks. */
+.cph-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 1.2;
+	border-radius: var(--wp--custom--radius--control);
+	padding: 13px 24px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: background var(--wp--custom--transition--instant), border-color var(--wp--custom--transition--instant), color var(--wp--custom--transition--instant);
+	text-align: center;
+}
+
+.cph-btn--primary {
+	background: var(--wp--preset--color--clay-500);
+	border-color: var(--wp--preset--color--clay-500);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-btn--primary:hover {
+	background: var(--wp--preset--color--clay-700);
+	border-color: var(--wp--preset--color--clay-700);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-btn--secondary {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-btn--secondary:hover {
+	background: var(--wp--preset--color--teal-900);
+	border-color: var(--wp--preset--color--teal-900);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-btn--outline {
+	background: transparent;
+	border-color: var(--wp--preset--color--teal-300);
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-btn--outline:hover {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-btn--quiet {
+	background: transparent;
+	border-color: transparent;
+	color: var(--wp--preset--color--teal-700);
+	padding: 13px 16px;
+}
+
+.cph-btn--quiet:hover {
+	background: var(--wp--preset--color--wash);
+}
+
+.cph-btn--small {
+	font-size: var(--wp--preset--font-size--caption);
+	padding: 8px 14px;
+}
+
+.cph-btn--large {
+	font-size: var(--wp--preset--font-size--large);
+	padding: 17px 32px;
+}
+
+.cph-btn--block {
+	width: 100%;
+}
+
+.cph-btn[disabled],
+.cph-btn[aria-disabled="true"] {
+	background: var(--wp--preset--color--wash);
+	border-color: var(--wp--preset--color--rule);
+	color: var(--wp--preset--color--ink-300);
+	cursor: not-allowed;
+}
+
+/* The one toggle in the system: newsletter opt-in. */
+.cph-switch {
+	width: 46px;
+	height: 26px;
+	border-radius: 999px;
+	border: 1px solid var(--wp--preset--color--ink-300);
+	background: var(--wp--preset--color--white);
+	padding: 2px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	flex: none;
+	transition: background var(--wp--custom--transition--instant), border-color var(--wp--custom--transition--instant), justify-content 0s;
+}
+
+.cph-switch::after {
+	content: "";
+	width: 20px;
+	height: 20px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--ink-300);
+	transition: transform var(--wp--custom--transition--instant), background var(--wp--custom--transition--instant);
+}
+
+.cph-switch[aria-checked="true"] {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+}
+
+.cph-switch[aria-checked="true"]::after {
+	background: var(--wp--preset--color--white);
+	transform: translateX(20px);
+}
+
+/* -------------------------------------------------------------------------
+ * 14. Header and footer
+ * ---------------------------------------------------------------------- */
+
+.cph-header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--wp--preset--color--paper);
+	border-bottom: var(--cph-rule);
+}
+
+.admin-bar .cph-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .cph-header {
+		top: 46px;
+	}
+}
+
+/* The clay dot after the wordmark is the whole logo. */
+.cph-header .wp-block-site-title a::after,
+.cph-footer .wp-block-site-title a::after,
+.cph-wordmark::after {
+	content: "";
+	display: inline-block;
+	width: 4px;
+	height: 4px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--clay-500);
+	margin-left: 7px;
+	vertical-align: 0.35em;
+}
+
+.cph-header .wp-block-navigation {
+	font-size: 15px;
+}
+
+.cph-header .wp-block-navigation .wp-block-navigation-item__content {
+	color: var(--wp--preset--color--ink-700);
+	padding-bottom: 3px;
+	border-bottom: 2px solid transparent;
+	transition: border-color var(--wp--custom--transition--instant);
+}
+
+.cph-header .wp-block-navigation .wp-block-navigation-item__content:hover {
+	border-bottom-color: var(--wp--preset--color--teal-300);
+	color: var(--wp--preset--color--ink-700);
+}
+
+/* Current page keeps the clay underline — one accent, doing one job. */
+.cph-header .wp-block-navigation .current-menu-item > .wp-block-navigation-item__content,
+.cph-header .wp-block-navigation .current_page_item > .wp-block-navigation-item__content {
+	color: var(--wp--preset--color--teal-700);
+	font-weight: 500;
+	border-bottom-color: var(--wp--preset--color--clay-500);
+}
+
+.cph-header .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--wp--preset--color--paper);
+	padding: 32px 24px;
+}
+
+.cph-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	border-bottom: 0;
+	font-size: 21px;
+	font-family: var(--wp--preset--font-family--serif);
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-left: auto;
+}
+
+@media (max-width: 900px) {
+	.cph-header__actions .cph-header__login {
+		display: none;
+	}
+}
+
+.cph-footer {
+	background: var(--wp--preset--color--teal-900);
+	color: var(--wp--preset--color--teal-100);
+}
+
+.cph-footer a {
+	color: var(--wp--preset--color--teal-100);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.cph-footer a:hover {
+	color: var(--wp--preset--color--white);
+}
+
+.cph-footer h2,
+.cph-footer h3,
+.cph-footer .cph-footer__heading {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--teal-300);
+	margin: 0;
+}
+
+.cph-footer .wp-block-site-title a,
+.cph-footer .cph-wordmark {
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 21px;
+	font-weight: 700;
+}
+
+.cph-footer__blurb {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.65;
+	color: var(--wp--preset--color--teal-300);
+	max-width: 26ch;
+}
+
+.cph-footer__bottom {
+	border-top: var(--cph-rule-dark);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	justify-content: space-between;
+}
+
+.cph-footer__bottom p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--teal-300);
+}
+
+.cph-footer__links {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Dark sections reuse the footer's inverted palette. */
+.cph-dark {
+	background: var(--wp--preset--color--teal-900);
+	color: var(--wp--preset--color--white);
+}
+
+.cph-dark h1,
+.cph-dark h2,
+.cph-dark h3 {
+	color: var(--wp--preset--color--white);
+}
+
+.cph-dark p {
+	color: var(--wp--preset--color--teal-100);
+}
+
+.cph-dark .cph-overline {
+	color: var(--wp--preset--color--teal-300);
+}
+
+.cph-dark .cph-btn--outline,
+.cph-dark .is-style-outline .wp-block-button__link {
+	border-color: var(--wp--preset--color--teal-500);
+	color: var(--wp--preset--color--teal-100);
+	background: transparent;
+}
+
+.cph-dark .cph-btn--outline:hover,
+.cph-dark .is-style-outline .wp-block-button__link:hover {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+}
+
+/* -------------------------------------------------------------------------
+ * 15. Interactive blocks — calculator, estimator, contact form
+ * ---------------------------------------------------------------------- */
+
+.cph-calc {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.cph-calc__controls {
+	padding: 32px 36px;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.cph-calc__group {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.cph-calc__group-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+.cph-calc__readout {
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-calc__lines {
+	border-top: var(--cph-rule-soft);
+	padding-top: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 0;
+	min-height: 24px;
+}
+
+.cph-calc__line {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.cph-calc__line span:first-child {
+	color: var(--wp--preset--color--ink-500);
+}
+
+.cph-calc__line span:last-child {
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+	color: var(--wp--preset--color--ink-900);
+}
+
+/* The answer panel: dark, so the number is the loudest thing in the component. */
+.cph-calc__result {
+	background: var(--wp--preset--color--teal-900);
+	padding: 32px 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.cph-calc__range {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 34px;
+	font-weight: 600;
+	line-height: 1.15;
+	color: var(--wp--preset--color--white);
+	overflow-wrap: break-word;
+}
+
+.cph-calc__fine {
+	font-size: var(--wp--preset--font-size--caption);
+	line-height: 1.6;
+	color: var(--wp--preset--color--teal-100);
+}
+
+.cph-calc__summary {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	border-top: var(--cph-rule-dark);
+	padding-top: 20px;
+	margin: 0;
+}
+
+.cph-calc__summary div {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.cph-calc__summary dt {
+	color: var(--wp--preset--color--teal-300);
+	margin: 0;
+}
+
+.cph-calc__summary dd {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+	color: var(--wp--preset--color--white);
+	text-align: right;
+}
+
+.cph-calc__cta {
+	margin-top: auto;
+}
+
+/* Schedule toggle: two buttons, exactly one pressed. */
+.cph-toggle-group {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.cph-toggle {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--small);
+	border-radius: var(--wp--custom--radius--control);
+	padding: 11px 18px;
+	cursor: pointer;
+	background: transparent;
+	color: var(--wp--preset--color--teal-700);
+	border: 1px solid var(--wp--preset--color--teal-300);
+	transition: background var(--wp--custom--transition--instant), border-color var(--wp--custom--transition--instant), color var(--wp--custom--transition--instant);
+}
+
+.cph-toggle[aria-pressed="true"] {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+}
+
+@media (max-width: 782px) {
+	.cph-calc__controls {
+		padding: 24px;
+	}
+
+	.cph-calc__result {
+		padding: 24px;
+	}
+}
+
+/* Single-service estimator inside a spec card. */
+.cph-estimator {
+	border-top: var(--cph-rule-soft);
+	padding-top: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.cph-estimator__total {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	border-top: var(--cph-rule-soft);
+	padding-top: 14px;
+}
+
+.cph-estimator__fee {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 26px;
+	font-weight: 600;
+	color: var(--wp--preset--color--teal-900);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Contact form layout. */
+.cph-form {
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+}
+
+.cph-form__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 20px;
+}
+
+.cph-form__submit {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	align-items: flex-start;
+	border-top: var(--cph-rule-soft);
+	padding-top: 24px;
+}
+
+/* Honeypot: never shown, never announced. */
+.cph-form__trap {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.cph-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.cph-sidebar__panel {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	padding: 26px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cph-sidebar__row {
+	display: flex;
+	gap: 14px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-sidebar__index {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--teal-300);
+	flex: none;
+	width: 34px;
+}
+
+.cph-sidebar__item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cph-sidebar__item dt,
+.cph-sidebar__label {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-500);
+	margin: 0;
+}
+
+.cph-sidebar__item dd {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-900);
+}
+
+/* -------------------------------------------------------------------------
+ * 16. Accordion (core/details)
+ * ---------------------------------------------------------------------- */
+
+.cph-faq {
+	border-top: var(--cph-rule);
+}
+
+.cph-faq .wp-block-details {
+	border-bottom: var(--cph-rule);
+	padding: 0;
+	margin: 0;
+	background: transparent;
+}
+
+.cph-faq .wp-block-details summary {
+	list-style: none;
+	cursor: pointer;
+	padding: 22px 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 500;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-faq .wp-block-details summary::-webkit-details-marker,
+.cph-faq .wp-block-details summary::marker {
+	display: none;
+	content: "";
+}
+
+/* The +/− is drawn in mono clay, matching the prototype's mark. */
+.cph-faq .wp-block-details summary::after {
+	content: "+";
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 20px;
+	line-height: 1;
+	color: var(--wp--preset--color--clay-500);
+	flex: none;
+	width: 20px;
+	text-align: center;
+}
+
+.cph-faq .wp-block-details[open] > summary::after {
+	content: "−";
+}
+
+.cph-faq .wp-block-details > *:not(summary) {
+	margin: 0 60px 24px 0;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.7;
+	color: var(--wp--preset--color--ink-500);
+}
+
+@media (max-width: 600px) {
+	.cph-faq .wp-block-details > *:not(summary) {
+		margin-right: 0;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * 17. Design-system reference page
+ * ---------------------------------------------------------------------- */
+
+.cph-swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cph-swatch {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+}
+
+.cph-swatch__chip {
+	height: 78px;
+}
+
+.cph-swatch__meta {
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.cph-swatch__name {
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-swatch__hex {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-500);
+	text-transform: uppercase;
+}
+
+.cph-type-table {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+}
+
+.cph-type-row {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 24px;
+	padding: 24px 28px;
+	border-bottom: var(--cph-rule);
+	align-items: center;
+}
+
+.cph-type-row:last-child {
+	border-bottom: 0;
+}
+
+.cph-type-row__label {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.cph-type-row__name {
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+}
+
+.cph-type-row__spec {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 11px;
+	color: var(--wp--preset--color--ink-500);
+}
+
+.cph-type-row__sample {
+	overflow-wrap: break-word;
+	margin: 0;
+}
+
+@media (max-width: 782px) {
+	.cph-type-row {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+}
+
+.cph-scale-row {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 10px 16px;
+	border-bottom: var(--cph-rule-soft);
+}
+
+.cph-scale-row:last-child {
+	border-bottom: 0;
+}
+
+.cph-scale-row__token {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-500);
+	width: 66px;
+	flex: none;
+}
+
+.cph-scale-row__bar {
+	height: 12px;
+	background: var(--wp--preset--color--teal-300);
+	flex: none;
+}
+
+.cph-scale-row__value {
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-300);
+	margin-left: auto;
+}
+
+.cph-elevation {
+	height: 110px;
+	background: var(--wp--preset--color--white);
+	border: var(--cph-rule);
+}
+
+.cph-radius-chip {
+	width: 72px;
+	height: 56px;
+	background: var(--wp--preset--color--teal-100);
+	border: 1px solid var(--wp--preset--color--teal-300);
+	display: block;
+}
+
+.cph-icon-tile {
+	padding: 24px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	align-items: center;
+	text-align: center;
+	font-size: 12px;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-icon-tile svg {
+	color: var(--wp--preset--color--teal-700);
+}
+
+.cph-motion-demo {
+	height: 44px;
+	background: var(--wp--preset--color--teal-100);
+}
+
+.cph-motion-card:hover .cph-motion-demo {
+	transform: translateX(24px);
+}
+
+.cph-motion-demo--instant {
+	transition: transform var(--wp--custom--transition--instant);
+}
+
+.cph-motion-demo--standard {
+	background: var(--wp--preset--color--sage-100);
+	transition: transform var(--wp--custom--transition--standard);
+}
+
+.cph-motion-demo--deliberate {
+	background: var(--wp--preset--color--clay-100);
+	transition: transform var(--wp--custom--transition--deliberate);
+}
+
+.cph-codeline {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+	background: var(--wp--preset--color--wash);
+	border: var(--cph-rule);
+	padding: 14px 16px;
+	overflow-x: auto;
+}
+
+/* -------------------------------------------------------------------------
+ * 18. Editor-only corrections
+ * ---------------------------------------------------------------------- */
+
+/* Sticky positioning fights the editor canvas; pin the header in place there. */
+.editor-styles-wrapper .cph-header {
+	position: relative;
+	top: 0;
+}
+
+/* Give otherwise-empty structural wrappers a hint of their bounds while editing. */
+.editor-styles-wrapper .cph-hairline-grid > *:empty {
+	min-height: 40px;
+}
+
+/* -------------------------------------------------------------------------
+ * 19. Motion preferences
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.cph-book a:hover img,
+	.cph-book--lift:hover img,
+	.cph-motion-card:hover .cph-motion-demo {
+		transform: none;
+	}
+}
+
+
+/* -------------------------------------------------------------------------
+ * 20. Iconography
+ *
+ * The design system's nine service marks plus the interface set, drawn at
+ * 24px on a 1.5px stroke and delivered as CSS masks. Masking rather than
+ * inlining keeps pattern markup free of SVG — a card asks for its mark with a
+ * class, and the mark inherits currentColor like any other glyph.
+ * ---------------------------------------------------------------------- */
+
+.cph-icon {
+	display: inline-block;
+	width: 26px;
+	height: 26px;
+	flex: none;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+/* A card can carry its mark without an extra block: the icon is drawn as the
+   card's own ::before, sized and coloured from the card's context. */
+.cph-icon-before::before {
+	content: "";
+	display: block;
+	width: 26px;
+	height: 26px;
+	flex: none;
+	background-color: var(--wp--preset--color--teal-700);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+.cph-card--tint.cph-icon-before::before {
+	background-color: var(--wp--preset--color--teal-900);
+}
+
+.cph-icon.cph-icon--small,
+.cph-icon-before.cph-icon--small::before {
+	width: 24px;
+	height: 24px;
+}
+
+.cph-icon.cph-icon--large,
+.cph-icon-before.cph-icon--large::before {
+	width: 34px;
+	height: 34px;
+}
+.cph-icon.cph-icon--developmental,
+.cph-icon-before.cph-icon--developmental::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 4h11l5 5v11H4z'/><path d='M8 11h8M8 15h5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 4h11l5 5v11H4z'/><path d='M8 11h8M8 15h5'/></svg>");
+}
+.cph-icon.cph-icon--copyedit,
+.cph-icon-before.cph-icon--copyedit::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M3 17l9-9 4 4-9 9H3z'/><path d='M14 6l4 4'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M3 17l9-9 4 4-9 9H3z'/><path d='M14 6l4 4'/></svg>");
+}
+.cph-icon.cph-icon--proofread,
+.cph-icon-before.cph-icon--proofread::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M6 4h12v16l-6-4-6 4z'/><path d='M9 9h6'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M6 4h12v16l-6-4-6 4z'/><path d='M9 9h6'/></svg>");
+}
+.cph-icon.cph-icon--cover,
+.cph-icon-before.cph-icon--cover::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><rect x='5' y='3' width='14' height='18'/><path d='M9 3v18'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><rect x='5' y='3' width='14' height='18'/><path d='M9 3v18'/></svg>");
+}
+.cph-icon.cph-icon--typeset,
+.cph-icon-before.cph-icon--typeset::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><rect x='3' y='4' width='18' height='16'/><path d='M7 8h4M7 12h4M13 8h4M13 12h4M7 16h10'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><rect x='3' y='4' width='18' height='16'/><path d='M7 8h4M7 12h4M13 8h4M13 12h4M7 16h10'/></svg>");
+}
+.cph-icon.cph-icon--audio,
+.cph-icon-before.cph-icon--audio::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 10v4M8 6v12M12 3v18M16 7v10M20 11v2'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 10v4M8 6v12M12 3v18M16 7v10M20 11v2'/></svg>");
+}
+.cph-icon.cph-icon--print,
+.cph-icon-before.cph-icon--print::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M3 8l9-4 9 4v8l-9 4-9-4z'/><path d='M3 8l9 4 9-4M12 12v8'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M3 8l9-4 9 4v8l-9 4-9-4z'/><path d='M3 8l9 4 9-4M12 12v8'/></svg>");
+}
+.cph-icon.cph-icon--isbn,
+.cph-icon-before.cph-icon--isbn::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 5v14M7 5v14M10 5v14M14 5v14M17 5v14M20 5v14'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 5v14M7 5v14M10 5v14M14 5v14M17 5v14M20 5v14'/></svg>");
+}
+.cph-icon.cph-icon--marketing,
+.cph-icon-before.cph-icon--marketing::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 9h4l8-4v14l-8-4H4z'/><path d='M18 9c1.5 1 1.5 5 0 6'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 9h4l8-4v14l-8-4H4z'/><path d='M18 9c1.5 1 1.5 5 0 6'/></svg>");
+}
+.cph-icon.cph-icon--rights,
+.cph-icon-before.cph-icon--rights::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 3l3 6 6 1-4.5 4.5L18 21l-6-3-6 3 1.5-6.5L3 10l6-1z'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 3l3 6 6 1-4.5 4.5L18 21l-6-3-6 3 1.5-6.5L3 10l6-1z'/></svg>");
+}
+.cph-icon.cph-icon--package,
+.cph-icon-before.cph-icon--package::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 4h16v16H4z'/><path d='M8 9h8M8 13h5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 4h16v16H4z'/><path d='M8 9h8M8 13h5'/></svg>");
+}
+.cph-icon.cph-icon--upload,
+.cph-icon-before.cph-icon--upload::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 16V4M7 9l5-5 5 5'/><path d='M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 16V4M7 9l5-5 5 5'/><path d='M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3'/></svg>");
+}
+.cph-icon.cph-icon--file,
+.cph-icon-before.cph-icon--file::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 3h9l5 5v13H5z'/><path d='M14 3v5h5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 3h9l5 5v13H5z'/><path d='M14 3v5h5'/></svg>");
+}
+.cph-icon.cph-icon--check,
+.cph-icon-before.cph-icon--check::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 12.5l5 5L20 6.5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 12.5l5 5L20 6.5'/></svg>");
+}
+.cph-icon.cph-icon--cross,
+.cph-icon-before.cph-icon--cross::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+}
+.cph-icon.cph-icon--arrow,
+.cph-icon-before.cph-icon--arrow::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 12h14M13 6l6 6-6 6'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 12h14M13 6l6 6-6 6'/></svg>");
+}
+.cph-icon.cph-icon--plus,
+.cph-icon-before.cph-icon--plus::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 4v16M4 12h16'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 4v16M4 12h16'/></svg>");
+}
+.cph-icon.cph-icon--alert,
+.cph-icon-before.cph-icon--alert::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 4l9 16H3z'/><path d='M12 10v4M12 17v.5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'><path d='M12 4l9 16H3z'/><path d='M12 10v4M12 17v.5'/></svg>");
+}
+.cph-icon.cph-icon--info,
+.cph-icon-before.cph-icon--info::before {
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'><circle cx='12' cy='12' r='9'/><path d='M12 7v6M12 16.5v.5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square' stroke-linejoin='miter'><circle cx='12' cy='12' r='9'/><path d='M12 7v6M12 16.5v.5'/></svg>");
+}
+
+/* Checklist marks: the list itself stays a plain core/list block. */
+.cph-checklist li::before {
+	content: "";
+	display: block;
+	width: 16px;
+	height: 16px;
+	flex: none;
+	margin-top: 3px;
+	background-color: var(--wp--preset--color--delivered);
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 12.5l5 5L20 6.5'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M4 12.5l5 5L20 6.5'/></svg>");
+}
+
+.cph-checklist--large li::before {
+	width: 18px;
+	height: 18px;
+}
+
+.cph-checklist li.is-excluded::before {
+	background-color: var(--wp--preset--color--ink-300);
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M6 6l12 12M18 6L6 18'/></svg>");
+}
+
+/* Arrow links draw their chevron the same way. */
+.cph-arrow-link::after {
+	content: "";
+	display: inline-block;
+	width: 15px;
+	height: 15px;
+	flex: none;
+	background-color: currentColor;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 12h14M13 6l6 6-6 6'/></svg>");
+	mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'><path d='M5 12h14M13 6l6 6-6 6'/></svg>");
+	transition: transform var(--wp--custom--transition--instant);
+}
+
+.cph-arrow-link:hover::after {
+	transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cph-arrow-link:hover::after {
+		transform: none;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * 21. Block-layout reconciliation
+ *
+ * Several components below are laid out by this stylesheet rather than by a
+ * block layout, so their children arrive with the flow layout's vertical
+ * margins. Zero those once, here, instead of fighting them component by
+ * component.
+ * ---------------------------------------------------------------------- */
+
+.cph-card > *,
+.cph-tier > *,
+.cph-tier__head > *,
+.cph-tier__body > *,
+.cph-testimonial > *,
+.cph-person > *,
+.cph-shelf > *,
+.cph-book > *,
+.cph-book__caption > *,
+.cph-timeline__item > *,
+.cph-sidebar__panel > *,
+.cph-sidebar__item > *,
+.cph-diff > *,
+.cph-diff__text > *,
+.cph-diff__query > *,
+.cph-diff__net > *,
+.cph-history > *,
+.cph-history__row > *,
+.cph-numbered__row > *,
+.cph-capacity > *,
+.cph-dropzone > *,
+.cph-pullquote > *,
+.cph-stat > *,
+.cph-faq > * {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+/* Core's list padding would indent the drawn checklist marks. */
+.cph-checklist,
+.cph-footer__links,
+.cph-steps,
+.cph-swatches,
+.cph-pills {
+	padding-left: 0;
+}
+
+/* Skip link — core outputs this for block themes; dress it to match. */
+.skip-link.screen-reader-text:focus {
+	background: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: 15px;
+	font-weight: 500;
+	border-radius: 2px;
+	box-shadow: var(--wp--preset--shadow--dialog);
+	padding: 12px 20px;
+}
+
+/* -------------------------------------------------------------------------
+ * 22. Remaining components
+ * ---------------------------------------------------------------------- */
+
+/* A single-line reassurance under a hero: one check, one promise. */
+.cph-affirm {
+	margin: 0;
+}
+
+.cph-affirm li {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* The diff extract uses the editor's own marks: strikethrough for a deletion,
+   highlight for an insertion, so the paragraph stays a normal editable block. */
+.cph-diff__manuscript s,
+.cph-diff__del {
+	text-decoration: line-through;
+	text-decoration-color: var(--wp--preset--color--clay-500);
+	color: var(--wp--preset--color--ink-300);
+}
+
+.cph-diff__manuscript mark,
+.cph-diff__ins {
+	background: transparent;
+	border-bottom: 2px solid var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--teal-900);
+}
+
+/* A serif numeral used as a quiet index on cards and principles. */
+.cph-numeral {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 28px;
+	line-height: 1;
+	color: var(--wp--preset--color--teal-300);
+	margin: 0;
+}
+
+/* Numbered deliverable row: mono index in the gutter, title and body beside it. */
+.cph-numbered__row {
+	display: grid;
+	grid-template-columns: 26px minmax(0, 1fr);
+	column-gap: 16px;
+	row-gap: 4px;
+	background: var(--wp--preset--color--white);
+}
+
+.cph-numbered__index {
+	grid-row: 1 / span 2;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--teal-300);
+	margin: 0;
+}
+
+.cph-numbered__title {
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 600;
+	color: var(--wp--preset--color--ink-900);
+	margin: 0;
+}
+
+.cph-numbered__body {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-500);
+	margin: 0;
+}
+
+/* Numbered steps in a sidebar panel: mono index, no bullet. */
+.cph-steps {
+	list-style: none;
+	counter-reset: cph-steps;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+}
+
+.cph-steps li {
+	counter-increment: cph-steps;
+	display: flex;
+	gap: 14px;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-steps li::before {
+	content: "0" counter(cph-steps);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--teal-300);
+	flex: none;
+	width: 34px;
+}
+
+/* Pricing tiers */
+.cph-tier {
+	display: flex;
+	flex-direction: column;
+	border: var(--cph-rule);
+	border-radius: var(--wp--custom--radius--card);
+	background: var(--wp--preset--color--white);
+	height: 100%;
+	overflow: hidden;
+}
+
+.cph-tier--recommended {
+	border: 2px solid var(--wp--preset--color--teal-700);
+	box-shadow: var(--wp--preset--shadow--overlay);
+}
+
+.cph-tier__flag {
+	background: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--overline);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	padding: 9px 28px;
+	margin: 0;
+}
+
+.cph-tier__head {
+	padding: 28px;
+	border-bottom: var(--cph-rule-soft);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cph-tier__price {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: 40px;
+	font-weight: 600;
+	line-height: 1.1;
+	color: var(--wp--preset--color--teal-900);
+	margin: 0;
+}
+
+.cph-tier__blurb {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-500);
+	margin: 0;
+}
+
+.cph-tier__body {
+	padding: 24px 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	flex: 1;
+}
+
+.cph-tier__body .wp-block-buttons {
+	margin-top: auto;
+}
+
+/* Data tables. Column treatment is set per table so the cells themselves stay
+   plain, editable text rather than carrying classes the editor might drop. */
+.cph-table-block {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	margin: 0;
+}
+
+.cph-table-block table {
+	min-width: 620px;
+}
+
+.cph-table-block tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.cph-table--compare td:nth-child(4),
+.cph-table--compare th:nth-child(4),
+.cph-table--rates td:nth-child(3),
+.cph-table--rates th:nth-child(3),
+.cph-table--rates td:nth-child(4),
+.cph-table--rates th:nth-child(4),
+.cph-table--formats td:nth-child(4),
+.cph-table--formats th:nth-child(4) {
+	text-align: right;
+}
+
+.cph-table--compare td:nth-child(4),
+.cph-table--rates td:nth-child(3),
+.cph-table--rates td:nth-child(4),
+.cph-table--formats td:nth-child(2),
+.cph-table--formats td:nth-child(4) {
+	font-family: var(--wp--preset--font-family--mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.cph-table--compare td:nth-child(3),
+.cph-table--rates td:nth-child(2) {
+	color: var(--wp--preset--color--ink-500);
+}
+
+/* Case study: cover and interior spread side by side. */
+.cph-case-images {
+	max-width: 460px;
+}
+
+.cph-case-cover img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	box-shadow: var(--wp--preset--shadow--book-lifted);
+}
+
+/* The spread is a landscape photograph of two facing pages; forcing it into the
+   cover's 2:3 slot would crop away most of what it is there to show. */
+.cph-case-spread img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	border: var(--cph-rule);
+}
+
+.cph-case-meta {
+	border-top: var(--cph-rule);
+	padding-top: 20px;
+}
+
+/* An underlined text link where a button would be too loud. */
+.cph-textlink {
+	font-size: 15px;
+	font-weight: 500;
+	color: var(--wp--preset--color--teal-700);
+	border-bottom: 1px solid var(--wp--preset--color--teal-300);
+	padding-bottom: 2px;
+}
+
+.cph-textlink:hover {
+	color: var(--wp--preset--color--clay-500);
+	border-color: var(--wp--preset--color--clay-500);
+}
+
+/* Long-form pages and journal posts read in serif at the prose measure. */
+.cph-prose-page p,
+.cph-article .wp-block-post-content > p {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: var(--wp--preset--font-size--prose);
+	line-height: 1.75;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-article .wp-block-post-content > h2,
+.cph-prose-page h2 {
+	margin-top: 1.6em;
+}
+
+/* -------------------------------------------------------------------------
+ * 23. Design-system page furniture
+ * ---------------------------------------------------------------------- */
+
+.cph-ramp + .cph-ramp {
+	margin-top: 32px;
+}
+
+.cph-ramp > .cph-overline {
+	margin-bottom: 12px;
+}
+
+.cph-swatches {
+	list-style: none;
+	margin: 0;
+}
+
+.cph-ds-split {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 32px;
+}
+
+.cph-ds-col {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.cph-scale {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+}
+
+.cph-radii {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.cph-radius {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: center;
+}
+
+.cph-spec--boxed {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.cph-ds-grid {
+	display: grid;
+	gap: 24px;
+}
+
+.cph-ds-grid + .cph-ds-grid,
+.cph-ds-grid + .cph-codeline {
+	margin-top: 32px;
+}
+
+.cph-ds-grid--2 {
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.cph-ds-grid--3 {
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.cph-ds-grid--4 {
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.cph-ds-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.cph-ds-tile .cph-elevation,
+.cph-ds-tile .cph-motion-demo {
+	margin-bottom: 6px;
+}
+
+.cph-motion-card {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	padding: 22px;
+	transition: border-color var(--wp--custom--transition--instant);
+}
+
+.cph-motion-card:hover {
+	border-color: var(--wp--preset--color--teal-300);
+}
+
+.cph-ds-panel {
+	border: var(--cph-rule);
+	background: var(--wp--preset--color--white);
+	padding: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+}
+
+.cph-ds-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	align-items: center;
+}
+
+.cph-ds-hr {
+	border: 0;
+	height: 1px;
+	background: var(--wp--preset--color--wash);
+	margin: 0;
+}
+
+.cph-ds-focus {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--ink-500);
+	margin-left: 8px;
+}
+
+.cph-ds-focus__chip {
+	width: 34px;
+	height: 34px;
+	border-radius: 2px;
+	background: var(--wp--preset--color--teal-700);
+	outline: 2px solid var(--wp--preset--color--clay-500);
+	outline-offset: 2px;
+	display: inline-block;
+}
+
+.cph-specimens {
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	display: grid;
+}
+
+.cph-specimen {
+	padding: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cph-specimen p {
+	margin: 0;
+}
+
+.cph-specimen__aa {
+	font-size: 64px;
+	line-height: 1;
+	font-weight: 600;
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-specimen__set {
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-700);
+}
+
+.cph-specimen__note {
+	font-size: var(--wp--preset--font-size--caption);
+	line-height: 1.6;
+	color: var(--wp--preset--color--ink-500);
+}
+
+.cph-icon-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+}
+
+.cph-ds-forms {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.cph-ds-form-col {
+	padding: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.cph-ds-switch-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	border-top: var(--cph-rule-soft);
+	padding-top: 18px;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-700);
+}
+
+/* The demo toggle is a real checkbox, so it works without a line of script. */
+.cph-switch-input:checked + .cph-switch {
+	background: var(--wp--preset--color--teal-700);
+	border-color: var(--wp--preset--color--teal-700);
+}
+
+.cph-switch-input:checked + .cph-switch::after {
+	background: var(--wp--preset--color--white);
+	transform: translateX(20px);
+}
+
+.cph-switch-input:focus-visible + .cph-switch {
+	outline: 2px solid var(--wp--preset--color--clay-500);
+	outline-offset: 2px;
+}
+
+/* Pills built from a label wrapping a hidden checkbox light up on their own. */
+.cph-pill:has(input:checked) {
+	background: var(--wp--preset--color--teal-100);
+	border-color: var(--wp--preset--color--teal-700);
+	color: var(--wp--preset--color--teal-900);
+}
+
+.cph-pill:has(input:focus-visible) {
+	outline: 2px solid var(--wp--preset--color--clay-500);
+	outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------
+ * 24. Grid track sizing
+ *
+ * WordPress's grid layout emits repeat(auto-fill, minmax(Npx, 1fr)), which keeps
+ * empty tracks: a four-item stats band inside a 1240px container lays itself out
+ * across six columns and bunches to the left. The design system's grids are
+ * auto-fit — tracks that hold nothing collapse, and the items share the full row.
+ *
+ * Each grid declares the track width it was designed against by carrying a
+ * .cph-cols-N class. The two-class selector outranks WordPress's generated
+ * single-class rule without needing !important.
+ * ---------------------------------------------------------------------- */
+
+.wp-block-group.cph-cols-120,
+.wp-block-post-template.cph-cols-120 {
+	grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-160,
+.wp-block-post-template.cph-cols-160 {
+	grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-170,
+.wp-block-post-template.cph-cols-170 {
+	grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-180,
+.wp-block-post-template.cph-cols-180 {
+	grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-200,
+.wp-block-post-template.cph-cols-200 {
+	grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-230,
+.wp-block-post-template.cph-cols-230 {
+	grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-240,
+.wp-block-post-template.cph-cols-240 {
+	grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-260,
+.wp-block-post-template.cph-cols-260 {
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-270,
+.wp-block-post-template.cph-cols-270 {
+	grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-280,
+.wp-block-post-template.cph-cols-280 {
+	grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-300,
+.wp-block-post-template.cph-cols-300 {
+	grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+.wp-block-group.cph-cols-320,
+.wp-block-post-template.cph-cols-320 {
+	grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+/* -------------------------------------------------------------------------
+ * 25. Image blocks inside layout components
+ *
+ * core/image wraps a linked image in an inline-block anchor, so `width: 100%`
+ * on the image resolves against the anchor's shrink-to-fit width — which is the
+ * image's intrinsic size, not the grid track. A cover then sits at its natural
+ * 200px inside a 289px column. Making the figure and its link block-level gives
+ * the percentage the containing block it was written for.
+ * ---------------------------------------------------------------------- */
+
+.cph-book .wp-block-image,
+.cph-shelf .wp-block-image,
+.cph-case-images .wp-block-image,
+.cph-person .wp-block-image,
+.cph-portrait,
+.cph-book__cover,
+.cph-case-cover,
+.cph-case-spread {
+	display: block;
+	width: 100%;
+	margin: 0;
+}
+
+.cph-book .wp-block-image > a,
+.cph-shelf .wp-block-image > a,
+.cph-case-images .wp-block-image > a,
+.cph-person .wp-block-image > a,
+.cph-portrait > a,
+.cph-book__cover > a,
+.cph-case-cover > a,
+.cph-case-spread > a {
+	display: block;
+	width: 100%;
+	line-height: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * 26. Measure inside constrained layouts
+ *
+ * WordPress's constrained layout centres any child narrower than the container.
+ * That is right for an image and wrong for a paragraph: a 62-character measure
+ * set beneath a left-aligned headline should start where the headline starts.
+ *
+ * Core declares those margins `!important`, so overriding them needs the same
+ * weight. The selector is deliberately more specific than core's, whose
+ * `:where()` scores zero, so this is the narrower rule winning rather than a
+ * blanket override.
+ * ---------------------------------------------------------------------- */
+
+.is-layout-constrained > .cph-measure,
+.is-layout-constrained > .cph-measure-narrow,
+.is-layout-constrained > .cph-prose,
+.is-layout-constrained > .cph-lead,
+.is-layout-constrained > .cph-pullquote,
+.is-layout-constrained > .cph-progress {
+	margin-left: 0 !important;
+	margin-right: auto !important;
+}
+
+/* Pricing tiers keep their natural heights, tops aligned, as the design sets them. */
+.cph-tier-grid {
+	align-items: start;
+}
+
+.cph-tier-grid .cph-tier {
+	height: auto;
+}
+
+/* -------------------------------------------------------------------------
+ * 27. The hidden attribute
+ *
+ * Any component that sets `display` in a class overrides the user agent's
+ * [hidden] rule — the chosen-file row would sit there empty until a file was
+ * picked. Restore the attribute's meaning for everything.
+ * ---------------------------------------------------------------------- */
+
+[hidden] {
+	display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+ * 28. Narrow screens
+ *
+ * The smallest grids — covers, stat figures, footer columns — would drop to a
+ * single column on a phone, which makes a book cover 350px tall and turns the
+ * footer into a long list. Tightening the track a little keeps two per row.
+ * ---------------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+	.wp-block-group.cph-cols-170,
+	.wp-block-group.cph-cols-180 {
+		grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * 29. Inline person card
+ *
+ * Section 25 makes image blocks fill their container, which is right for the
+ * team grid and wrong for the editor's card beside a service, where the
+ * portrait is a fixed 64px thumbnail. Restated here so it lands after that rule
+ * rather than fighting it on specificity alone.
+ * ---------------------------------------------------------------------- */
+
+.cph-person--inline .cph-portrait,
+.cph-person--inline .wp-block-image {
+	width: 64px;
+	flex: none;
+}
+
+.cph-person--inline > .wp-block-group {
+	flex: 1;
+	min-width: 0;
+}

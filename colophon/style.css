@@ -1,0 +1,27 @@
+/*
+Theme Name: Colophon
+Theme URI: https://github.com/bloote/book-publishing-desighn-system
+Author: Colophon Publishing Services
+Author URI: https://colophon.press
+Description: A full-site-editing block theme for book publishing services, built from the Colophon design system. Ships with every page, pattern and image already in place — activate it and the whole site is there: home, services, a service detail page, pricing with a live quote calculator, the book list, about, a working contact form, and a design-system reference page. Deep teal, clay and paper; Source Serif 4 for prose, IBM Plex Sans for controls, IBM Plex Mono for numbers.
+Requires at least: 6.5
+Tested up to: 6.8
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: colophon
+Tags: full-site-editing, block-patterns, blog, portfolio, business, one-column, two-columns, custom-colors, custom-logo, custom-menu, editor-style, featured-images, block-styles, wide-blocks, accessibility-ready, translation-ready
+
+Colophon is distributed under the terms of the GNU GPL v2 or later.
+
+Fonts:
+Source Serif 4 — Copyright 2014-2023 Adobe (SIL Open Font License 1.1)
+IBM Plex Sans / IBM Plex Mono — Copyright 2017 IBM Corp. (SIL Open Font License 1.1)
+*/
+
+/*
+ * All presentational styles live in assets/css/theme.css, which is enqueued on the
+ * front end and loaded into the block editor so the two match. This file carries the
+ * theme header only, as WordPress requires.
+ */

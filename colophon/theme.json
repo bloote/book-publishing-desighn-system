@@ -1,0 +1,372 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"background": {
+			"backgroundImage": true,
+			"backgroundSize": true
+		},
+		"border": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"color": {
+			"custom": true,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"link": true,
+			"palette": [
+				{ "slug": "teal-900", "color": "#0B2B27", "name": "Teal 900 — brand ink" },
+				{ "slug": "teal-700", "color": "#12453F", "name": "Teal 700 — brand" },
+				{ "slug": "teal-500", "color": "#1B6156", "name": "Teal 500" },
+				{ "slug": "teal-300", "color": "#6FA79C", "name": "Teal 300" },
+				{ "slug": "teal-100", "color": "#DCEBE7", "name": "Teal 100 — tint" },
+				{ "slug": "clay-700", "color": "#8C3D1C", "name": "Clay 700" },
+				{ "slug": "clay-500", "color": "#B5542B", "name": "Clay 500 — action" },
+				{ "slug": "clay-100", "color": "#F7E7DE", "name": "Clay 100 — tint" },
+				{ "slug": "sage-700", "color": "#5C6E4C", "name": "Sage 700" },
+				{ "slug": "sage-500", "color": "#7C8F6A", "name": "Sage 500" },
+				{ "slug": "sage-100", "color": "#E9EDE2", "name": "Sage 100 — tint" },
+				{ "slug": "ink-900", "color": "#101917", "name": "Ink 900 — body text" },
+				{ "slug": "ink-700", "color": "#2E3A37", "name": "Ink 700" },
+				{ "slug": "ink-500", "color": "#5A6764", "name": "Ink 500 — secondary" },
+				{ "slug": "ink-300", "color": "#99A5A1", "name": "Ink 300 — disabled" },
+				{ "slug": "rule", "color": "#D7DEDB", "name": "Rule — hairline" },
+				{ "slug": "wash", "color": "#F1F4F2", "name": "Wash — inset" },
+				{ "slug": "paper", "color": "#FBFAF7", "name": "Paper — page" },
+				{ "slug": "white", "color": "#FFFFFF", "name": "White — card" },
+				{ "slug": "delivered", "color": "#2F6B4F", "name": "Delivered" },
+				{ "slug": "delivered-tint", "color": "#E7F0EA", "name": "Delivered tint" },
+				{ "slug": "awaiting", "color": "#A9761A", "name": "Awaiting author" },
+				{ "slug": "awaiting-tint", "color": "#FAF0DC", "name": "Awaiting tint" },
+				{ "slug": "blocked", "color": "#A32C1F", "name": "Blocked" },
+				{ "slug": "blocked-tint", "color": "#FBE9E6", "name": "Blocked tint" }
+			]
+		},
+		"custom": {
+			"transition": {
+				"instant": "120ms cubic-bezier(0.2, 0, 0, 1)",
+				"standard": "200ms cubic-bezier(0.2, 0, 0, 1)",
+				"deliberate": "320ms cubic-bezier(0.2, 0, 0, 1)"
+			},
+			"easing": "cubic-bezier(0.2, 0, 0, 1)",
+			"radius": {
+				"sheet": "0",
+				"control": "2px",
+				"card": "6px",
+				"pill": "999px"
+			},
+			"measure": {
+				"prose": "68ch",
+				"body": "62ch",
+				"narrow": "46ch"
+			},
+			"width": {
+				"page": "1240px",
+				"reading": "780px"
+			}
+		},
+		"dimensions": {
+			"aspectRatio": true,
+			"minHeight": true
+		},
+		"layout": {
+			"contentSize": "780px",
+			"wideSize": "1240px"
+		},
+		"position": {
+			"sticky": true
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{ "slug": "raised", "name": "Raised — hover", "shadow": "0 1px 2px rgba(11, 43, 39, 0.06)" },
+				{ "slug": "overlay", "name": "Overlay — menu", "shadow": "0 6px 16px rgba(11, 43, 39, 0.09)" },
+				{ "slug": "dialog", "name": "Dialog", "shadow": "0 18px 44px rgba(11, 43, 39, 0.16)" },
+				{ "slug": "book", "name": "Book — cover", "shadow": "0 10px 24px rgba(11, 43, 39, 0.18)" },
+				{ "slug": "book-lifted", "name": "Book lifted", "shadow": "0 14px 32px rgba(11, 43, 39, 0.2)" }
+			]
+		},
+		"spacing": {
+			"blockGap": true,
+			"customSpacingSize": true,
+			"padding": true,
+			"margin": true,
+			"units": [ "px", "em", "rem", "vh", "vw", "%", "ch" ],
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "10", "size": "4px", "name": "1 — 4px" },
+				{ "slug": "20", "size": "8px", "name": "2 — 8px" },
+				{ "slug": "30", "size": "12px", "name": "3 — 12px" },
+				{ "slug": "40", "size": "16px", "name": "4 — 16px" },
+				{ "slug": "50", "size": "24px", "name": "6 — 24px" },
+				{ "slug": "60", "size": "32px", "name": "8 — 32px" },
+				{ "slug": "70", "size": "48px", "name": "12 — 48px" },
+				{ "slug": "80", "size": "64px", "name": "16 — 64px" },
+				{ "slug": "90", "size": "96px", "name": "24 — 96px" },
+				{ "slug": "section", "size": "clamp(56px, 7vw, 80px)", "name": "Section rhythm" },
+				{ "slug": "section-lg", "size": "clamp(64px, 8vw, 96px)", "name": "Section rhythm — large" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"defaultFontSizes": false,
+			"dropCap": false,
+			"fluid": true,
+			"fontStyle": true,
+			"fontWeight": true,
+			"letterSpacing": true,
+			"lineHeight": true,
+			"textDecoration": true,
+			"textTransform": true,
+			"writingMode": false,
+			"fontFamilies": [
+				{
+					"slug": "serif",
+					"name": "Editorial — Source Serif 4",
+					"fontFamily": "\"Source Serif 4\", Georgia, \"Times New Roman\", serif",
+					"fontFace": [
+						{
+							"fontFamily": "Source Serif 4",
+							"fontStyle": "normal",
+							"fontWeight": "200 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/source-serif-4-var-latin.woff2" ],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Source Serif 4",
+							"fontStyle": "normal",
+							"fontWeight": "200 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/source-serif-4-var-latin-ext.woff2" ],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				},
+				{
+					"slug": "sans",
+					"name": "Interface — IBM Plex Sans",
+					"fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Helvetica, Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "100 700",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-sans-var-latin.woff2" ],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "IBM Plex Sans",
+							"fontStyle": "normal",
+							"fontWeight": "100 700",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-sans-var-latin-ext.woff2" ],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				},
+				{
+					"slug": "mono",
+					"name": "Data — IBM Plex Mono",
+					"fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+					"fontFace": [
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-mono-400-normal-latin.woff2" ],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-mono-400-normal-latin-ext.woff2" ],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-mono-500-normal-latin.woff2" ],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ibm-plex-mono-500-normal-latin-ext.woff2" ],
+							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "overline", "size": "11px", "name": "Overline — 11", "fluid": false },
+				{ "slug": "caption", "size": "13px", "name": "Caption — 13", "fluid": false },
+				{ "slug": "small", "size": "14px", "name": "Small — 14", "fluid": false },
+				{ "slug": "medium", "size": "16px", "name": "Body — 16", "fluid": false },
+				{ "slug": "large", "size": "17px", "name": "Body large — 17", "fluid": false },
+				{ "slug": "prose", "size": "18px", "name": "Prose — 18", "fluid": false },
+				{ "slug": "lead", "size": "19px", "name": "Lead — 19", "fluid": false },
+				{ "slug": "x-large", "size": "20px", "name": "Heading 3 — 20", "fluid": false },
+				{ "slug": "xx-large", "size": "28px", "name": "Heading 2 — 28", "fluid": { "min": "24px", "max": "28px" } },
+				{ "slug": "section", "size": "36px", "name": "Section title — 36", "fluid": { "min": "28px", "max": "40px" } },
+				{ "slug": "huge", "size": "38px", "name": "Heading 1 — 38", "fluid": { "min": "30px", "max": "38px" } },
+				{ "slug": "display", "size": "58px", "name": "Display — 58", "fluid": { "min": "38px", "max": "62px" } }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--paper)",
+			"text": "var(--wp--preset--color--ink-900)"
+		},
+		"spacing": {
+			"blockGap": "var(--wp--preset--spacing--50)",
+			"padding": {
+				"left": "clamp(20px, 5vw, 40px)",
+				"right": "clamp(20px, 5vw, 40px)"
+			}
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"fontSize": "var(--wp--preset--font-size--medium)",
+			"fontWeight": "400",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"button": {
+				"border": { "radius": "2px", "width": "1px", "style": "solid", "color": "var(--wp--preset--color--clay-500)" },
+				"color": { "background": "var(--wp--preset--color--clay-500)", "text": "var(--wp--preset--color--white)" },
+				"spacing": { "padding": { "top": "13px", "bottom": "13px", "left": "24px", "right": "24px" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "15px", "fontWeight": "500", "lineHeight": "1.2" },
+				":hover": { "color": { "background": "var(--wp--preset--color--clay-700)", "text": "var(--wp--preset--color--white)" }, "border": { "color": "var(--wp--preset--color--clay-700)" } },
+				":focus": { "color": { "background": "var(--wp--preset--color--clay-700)", "text": "var(--wp--preset--color--white)" } },
+				":active": { "color": { "background": "var(--wp--preset--color--clay-700)", "text": "var(--wp--preset--color--white)" } }
+			},
+			"caption": {
+				"color": { "text": "var(--wp--preset--color--ink-500)" },
+				"typography": { "fontSize": "var(--wp--preset--font-size--caption)", "lineHeight": "1.6" }
+			},
+			"cite": {
+				"color": { "text": "var(--wp--preset--color--ink-500)" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "var(--wp--preset--font-size--caption)", "fontStyle": "normal" }
+			},
+			"heading": {
+				"color": { "text": "var(--wp--preset--color--teal-900)" },
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontWeight": "600",
+					"lineHeight": "1.15"
+				}
+			},
+			"h1": {
+				"typography": { "fontSize": "var(--wp--preset--font-size--huge)", "fontWeight": "700", "lineHeight": "1.06", "letterSpacing": "-0.02em" }
+			},
+			"h2": {
+				"typography": { "fontSize": "var(--wp--preset--font-size--section)", "lineHeight": "1.15", "letterSpacing": "-0.015em" }
+			},
+			"h3": {
+				"typography": { "fontSize": "var(--wp--preset--font-size--xx-large)", "lineHeight": "1.2", "letterSpacing": "-0.01em" }
+			},
+			"h4": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "var(--wp--preset--font-size--x-large)", "lineHeight": "1.35", "letterSpacing": "0" },
+				"color": { "text": "var(--wp--preset--color--ink-900)" }
+			},
+			"h5": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "var(--wp--preset--font-size--large)", "fontWeight": "600", "lineHeight": "1.4", "letterSpacing": "0" },
+				"color": { "text": "var(--wp--preset--color--ink-900)" }
+			},
+			"h6": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--sans)", "fontSize": "var(--wp--preset--font-size--overline)", "fontWeight": "600", "lineHeight": "1.4", "letterSpacing": "0.16em", "textTransform": "uppercase" },
+				"color": { "text": "var(--wp--preset--color--clay-500)" }
+			},
+			"link": {
+				"color": { "text": "var(--wp--preset--color--teal-700)" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "color": { "text": "var(--wp--preset--color--clay-500)" }, "typography": { "textDecoration": "none" } },
+				":focus": { "color": { "text": "var(--wp--preset--color--clay-500)" } }
+			}
+		},
+		"blocks": {
+			"core/button": {
+				"variations": {
+					"outline": {
+						"border": { "color": "var(--wp--preset--color--teal-300)", "radius": "2px", "style": "solid", "width": "1px" },
+						"color": { "background": "transparent", "text": "var(--wp--preset--color--teal-700)" },
+						":hover": { "color": { "background": "var(--wp--preset--color--teal-100)", "text": "var(--wp--preset--color--teal-700)" }, "border": { "color": "var(--wp--preset--color--teal-700)" } }
+					}
+				}
+			},
+			"core/code": {
+				"border": { "color": "var(--wp--preset--color--rule)", "radius": "2px", "style": "solid", "width": "1px" },
+				"color": { "background": "var(--wp--preset--color--wash)", "text": "var(--wp--preset--color--ink-700)" },
+				"spacing": { "padding": { "top": "16px", "bottom": "16px", "left": "16px", "right": "16px" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--mono)", "fontSize": "var(--wp--preset--font-size--caption)", "lineHeight": "1.6" }
+			},
+			"core/details": {
+				"typography": { "fontSize": "var(--wp--preset--font-size--medium)" }
+			},
+			"core/list": {
+				"spacing": { "padding": { "left": "1.25em" } },
+				"typography": { "lineHeight": "1.7" }
+			},
+			"core/post-title": {
+				"typography": { "fontSize": "var(--wp--preset--font-size--huge)", "fontWeight": "700", "lineHeight": "1.06", "letterSpacing": "-0.02em" }
+			},
+			"core/pullquote": {
+				"border": { "width": "0" },
+				"color": { "text": "var(--wp--preset--color--teal-900)" },
+				"spacing": { "padding": { "left": "24px", "top": "4px", "bottom": "4px", "right": "0" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--serif)", "fontSize": "24px", "fontStyle": "normal", "fontWeight": "400", "lineHeight": "1.45" }
+			},
+			"core/quote": {
+				"border": { "width": "0" },
+				"color": { "text": "var(--wp--preset--color--teal-900)" },
+				"spacing": { "padding": { "left": "24px", "top": "4px", "bottom": "4px", "right": "0" } },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--serif)", "fontSize": "21px", "fontStyle": "normal", "lineHeight": "1.5" }
+			},
+			"core/separator": {
+				"color": { "text": "var(--wp--preset--color--rule)" }
+			},
+			"core/site-title": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--serif)", "fontSize": "21px", "fontWeight": "700", "lineHeight": "1", "letterSpacing": "-0.01em" },
+				"color": { "text": "var(--wp--preset--color--teal-900)" },
+				"elements": {
+					"link": {
+						"color": { "text": "var(--wp--preset--color--teal-900)" },
+						":hover": { "color": { "text": "var(--wp--preset--color--teal-900)" } }
+					}
+				}
+			},
+			"core/table": {
+				"border": { "color": "var(--wp--preset--color--rule)", "style": "solid", "width": "1px" },
+				"color": { "background": "var(--wp--preset--color--white)" },
+				"typography": { "fontSize": "var(--wp--preset--font-size--small)" }
+			}
+		}
+	},
+	"customTemplates": [
+		{ "name": "page-full-width", "title": "Page — full width, no title", "postTypes": [ "page" ] },
+		{ "name": "page-reading", "title": "Page — reading measure", "postTypes": [ "page" ] }
+	],
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "cta-sample-edit", "title": "CTA — sample edit", "area": "uncategorized" }
+	]
+}
